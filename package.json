@@ -1,0 +1,70 @@
+{
+  "name": "context-capsules",
+  "version": "0.1.0",
+  "description": "Portable, cross-platform AI expertise packaging system",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "capsule": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src/**/*.ts",
+    "format": "prettier --write src/**/*.ts",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "api:install": "cd api && npm install",
+    "api:dev": "cd api && npm run dev",
+    "api:build": "cd api && npm run build",
+    "web:install": "cd web && npm install",
+    "web:dev": "cd web && npm run dev",
+    "web:build": "cd web && npm run build",
+    "install:all": "npm install && npm run api:install && npm run web:install",
+    "dev:all": "concurrently \"npm run api:dev\" \"npm run web:dev\"",
+    "build:all": "npm run build && npm run api:build && npm run web:build"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "claude",
+    "gpt",
+    "expertise",
+    "knowledge",
+    "skills",
+    "portable",
+    "context"
+  ],
+  "author": "Clemens",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "agentic-flow": "latest",
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "gray-matter": "^4.0.3",
+    "inquirer": "^9.2.12",
+    "marked": "^11.0.0",
+    "openai": "^4.20.0",
+    "ora": "^8.0.1",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.10.5",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vitest/coverage-v8": "^1.0.4",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
